@@ -3,7 +3,8 @@
 import { computed } from 'vue'
 import { useMarketStore } from '@/stores/market'
 const market = useMarketStore()
-const ticks = computed(() => market.snapshot?.ticks ?? [])
+/** 快照最多带 50 笔，卡片只显示最新的 10 笔。 */
+const ticks = computed(() => (market.snapshot?.ticks ?? []).slice(0, 10))
 function time(createdAt: number) {
   return new Date(createdAt).toLocaleTimeString('zh-CN', { hour12: false })
 }
