@@ -1,9 +1,13 @@
-<!-- 根组件：顶栏 + 未登录登录卡 + 已登录三栏骨架 -->
+<!-- 根组件：顶栏 + 未登录登录卡 + 已登录三栏布局（行情、资产、下单、盘口） -->
 <script setup lang="ts">
-// Vue 响应式与登录状态 store
-import { ref } from 'vue'
+import { onMounted, ref } from 'vue'
 import { useAuthStore } from '@/stores/auth'
+import { useMarketStore } from '@/stores/market'
+import BalanceCard from '@/components/BalanceCard.vue'
+import OrderForm from '@/components/OrderForm.vue'
+import OrderBook from '@/components/OrderBook.vue'
 const auth = useAuthStore()
+const market = useMarketStore()
 const loginEmail = ref('')
 const loginPassword = ref('')
 const isRegister = ref(false)
@@ -14,6 +18,7 @@ async function submitAuth() {
     await auth.login(loginEmail.value, loginPassword.value)
   }
 }
+onMounted(() => market.connect())
 </script>
 <template>
   <div class="page">
@@ -39,15 +44,15 @@ async function submitAuth() {
     </div>
     <main v-else class="layout">
       <section class="col-left">
-        <el-card><template #header>Balance</template>待接入</el-card>
-        <el-card><template #header>Order Form</template>待接入</el-card>
+        <BalanceCard />
+        <OrderForm />
       </section>
       <section class="col-center">
         <el-card><template #header>Chart</template>待接入</el-card>
         <el-card>Active / History Orders 待接入</el-card>
       </section>
       <section class="col-right">
-        <el-card><template #header>Order Book</template>待接入</el-card>
+        <OrderBook />
         <el-card><template #header>Recent Ticks</template>待接入</el-card>
       </section>
     </main>
