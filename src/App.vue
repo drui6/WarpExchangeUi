@@ -6,6 +6,8 @@ import { useMarketStore } from '@/stores/market'
 import BalanceCard from '@/components/BalanceCard.vue'
 import OrderForm from '@/components/OrderForm.vue'
 import OrderBook from '@/components/OrderBook.vue'
+import KLineChart from '@/components/KLineChart.vue'
+import OrderTable from '@/components/OrderTable.vue'
 const auth = useAuthStore()
 const market = useMarketStore()
 const loginEmail = ref('')
@@ -48,8 +50,8 @@ onMounted(() => market.connect())
         <OrderForm />
       </section>
       <section class="col-center">
-        <el-card><template #header>Chart</template>待接入</el-card>
-        <el-card>Active / History Orders 待接入</el-card>
+        <KLineChart />
+        <OrderTable />
       </section>
       <section class="col-right">
         <OrderBook />
