@@ -1,4 +1,4 @@
-<!-- 订单卡片：活动订单 2 秒轮询并支持撤单，历史订单页签待后端接口 -->
+<!-- 订单卡片：活动订单 2 秒轮询并支持撤单，历史订单切到页签时拉取一次 -->
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from 'vue'
 import { ElMessage } from 'element-plus'
@@ -6,15 +6,26 @@ import http from '@/api/http'
 import type { OrderView } from '@/types'
 const activeTab = ref('active')
 const orders = ref<OrderView[]>([])
+const history = ref<OrderView[]>([])
 let timer: number | undefined
 async function refresh() {
   const { data } = await http.get('/orders')
   orders.value = data
 }
+async function loadHistory() {
+  const { data } = await http.get('/orders/history')
+  history.value = data
+}
 async function cancel(orderId: number) {
   await http.post(`/orders/${orderId}/cancel`)
   ElMessage.success('撤单已受理')
   setTimeout(refresh, 500)
+}
+/** 切到历史页签时拉一次全部订单。 */
+function onTabChange(name: string | number) {
+  if (name === 'history') {
+    loadHistory()
+  }
 }
 onMounted(() => {
   refresh()
@@ -24,7 +35,7 @@ onUnmounted(() => clearInterval(timer))
 </script>
 <template>
   <el-card>
-    <el-tabs v-model="activeTab">
+    <el-tabs v-model="activeTab" @tab-change="onTabChange">
       <el-tab-pane label="Active Orders" name="active">
         <el-table :data="orders" size="small">
           <el-table-column label="Direction">
@@ -43,7 +54,17 @@ onUnmounted(() => clearInterval(timer))
         </el-table>
       </el-tab-pane>
       <el-tab-pane label="History Orders" name="history">
-        待后端补历史订单接口
+        <el-table :data="history" size="small">
+          <el-table-column label="Direction">
+            <template #default="{ row }">
+              <span :class="row.direction === 'BUY' ? 'buy' : 'sell'">{{ row.direction }}</span>
+            </template>
+          </el-table-column>
+          <el-table-column prop="price" label="Price" align="right" />
+          <el-table-column prop="quantity" label="Quantity" align="right" />
+          <el-table-column prop="unfilledQuantity" label="Unfilled" align="right" />
+          <el-table-column prop="status" label="Status" />
+        </el-table>
       </el-tab-pane>
     </el-tabs>
   </el-card>

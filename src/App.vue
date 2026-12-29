@@ -8,6 +8,7 @@ import OrderForm from '@/components/OrderForm.vue'
 import OrderBook from '@/components/OrderBook.vue'
 import KLineChart from '@/components/KLineChart.vue'
 import OrderTable from '@/components/OrderTable.vue'
+import RecentTicks from '@/components/RecentTicks.vue'
 const auth = useAuthStore()
 const market = useMarketStore()
 const loginEmail = ref('')
@@ -55,7 +56,7 @@ onMounted(() => market.connect())
       </section>
       <section class="col-right">
         <OrderBook />
-        <el-card><template #header>Recent Ticks</template>待接入</el-card>
+        <RecentTicks />
       </section>
     </main>
   </div>

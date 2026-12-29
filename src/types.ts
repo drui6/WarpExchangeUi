@@ -28,6 +28,13 @@ export interface KLineView {
   tradeCount: number
 }
 
+/** 最近成交一笔。 */
+export interface TickView {
+  price: string
+  quantity: string
+  createdAt: number
+}
+
 /** 行情快照，WebSocket 推送的完整一帧。 */
 export interface MarketSnapshot {
   type: string
@@ -35,4 +42,5 @@ export interface MarketSnapshot {
   buyOrders: OrderView[]
   sellOrders: OrderView[]
   klines: Record<string, KLineView[]>
+  ticks: TickView[]
 }
