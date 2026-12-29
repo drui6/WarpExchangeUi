@@ -1,0 +1,38 @@
+/* 全局样式：深色主题基础排版，与旧页面配色保持一致 */
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  background: #0d1117;
+  color: #e6edf3;
+}
+
+/* 卡片统一背景与边框，贴合 GitHub 深色风格 */
+.panel {
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+}
+
+/* 盘口价格颜色：卖盘红、买盘绿（与 K 线涨绿跌红一致） */
+.ask {
+  color: #f85149;
+}
+
+.bid {
+  color: #3fb950;
+}
+
+/* 最新价大字号 */
+.last-price {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+}
