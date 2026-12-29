@@ -1,70 +1,73 @@
-<!-- 根组件：顶部标题与导航，下面是路由页面 -->
+<!-- 根组件：顶栏 + 未登录登录卡 + 已登录三栏骨架 -->
 <script setup lang="ts">
-// 路由导航与当前路由
-import { useRoute, useRouter } from 'vue-router'
-// 用户 store：导航栏显示登录态
-import { useUserStore } from '@/stores/user'
-
-/** 用户 store */
-const user = useUserStore()
-/** 路由实例 */
-const router = useRouter()
-/** 当前路由 */
-const route = useRoute()
-
-/**
- * 跳转到指定页面。
- * @param path 目标路径
- */
-function go(path: string) {
-  router.push(path)
+// Vue 响应式与登录状态 store
+import { ref } from 'vue'
+import { useAuthStore } from '@/stores/auth'
+const auth = useAuthStore()
+const loginEmail = ref('')
+const loginPassword = ref('')
+const isRegister = ref(false)
+async function submitAuth() {
+  if (isRegister.value) {
+    await auth.register(loginEmail.value, loginPassword.value)
+  } else {
+    await auth.login(loginEmail.value, loginPassword.value)
+  }
 }
 </script>
-
 <template>
-  <div class="app-shell">
-    <header class="app-header">
-      <h1>Warp Exchange · BTC/USD</h1>
-      <nav class="app-nav">
-        <el-button
-          :type="route.path === '/' ? 'primary' : 'default'"
-          size="small"
-          @click="go('/')"
-        >
-          交易
-        </el-button>
-        <el-button
-          :type="route.path === '/login' ? 'primary' : 'default'"
-          size="small"
-          @click="go('/login')"
-        >
-          {{ user.isLoggedIn ? '账户' : '登录' }}
-        </el-button>
-      </nav>
+  <div class="page">
+    <header class="topbar">
+      <div class="logo">⚡ Warp Exchange</div>
+      <div v-if="auth.token" class="user">
+        <span>{{ auth.email }}</span>
+        <el-button link type="primary" @click="auth.logout()">Sign Out</el-button>
+      </div>
     </header>
-    <router-view />
+    <div v-if="!auth.token" class="login-wrap">
+      <el-card class="login-card">
+        <h2>{{ isRegister ? 'Register' : 'Sign In' }}</h2>
+        <el-input v-model="loginEmail" placeholder="Email" />
+        <el-input v-model="loginPassword" type="password" placeholder="Password" show-password />
+        <el-button type="primary" class="full" @click="submitAuth">
+          {{ isRegister ? 'Register' : 'Sign In' }}
+        </el-button>
+        <el-button link class="full" @click="isRegister = !isRegister">
+          {{ isRegister ? '已有账号，去登录' : '没有账号，去注册' }}
+        </el-button>
+      </el-card>
+    </div>
+    <main v-else class="layout">
+      <section class="col-left">
+        <el-card><template #header>Balance</template>待接入</el-card>
+        <el-card><template #header>Order Form</template>待接入</el-card>
+      </section>
+      <section class="col-center">
+        <el-card><template #header>Chart</template>待接入</el-card>
+        <el-card>Active / History Orders 待接入</el-card>
+      </section>
+      <section class="col-right">
+        <el-card><template #header>Order Book</template>待接入</el-card>
+        <el-card><template #header>Recent Ticks</template>待接入</el-card>
+      </section>
+    </main>
   </div>
 </template>
-
 <style scoped>
-.app-shell {
-  padding: 20px;
+.page { min-height: 100vh; background: #f5f7fa; }
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 20px; background: #fff; border-bottom: 1px solid #e4e7ed;
 }
-
-.app-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 16px;
+.logo { font-size: 18px; font-weight: 600; color: #409eff; }
+.user { display: flex; gap: 12px; align-items: center; }
+.login-wrap { display: flex; justify-content: center; padding-top: 80px; }
+.login-card { width: 360px; display: flex; flex-direction: column; gap: 12px; }
+.login-card :deep(.el-card__body) { display: flex; flex-direction: column; gap: 12px; }
+.full { width: 100%; }
+.layout {
+  display: grid; grid-template-columns: 300px 1fr 320px;
+  gap: 16px; padding: 16px; align-items: start;
 }
-
-.app-header h1 {
-  font-size: 20px;
-  margin: 0;
-}
-
-.app-nav {
-  display: flex;
-  gap: 8px;
-}
+.col-left, .col-center, .col-right { display: flex; flex-direction: column; gap: 16px; }
 </style>

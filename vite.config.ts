@@ -17,7 +17,13 @@ export default defineConfig({
       // 开发环境把 /api 转发给 API 进程 8081，避免浏览器跨域
       '/api': {
         target: 'http://localhost:8081',
-        changeOrigin: true
+        changeOrigin: true,
+        // 去掉浏览器带来的 Origin，避免后端 CORS 白名单拦截开发端口
+        configure: (proxy) => {
+          proxy.on('proxyReq', (proxyReq) => {
+            proxyReq.removeHeader('origin')
+          })
+        }
       }
     }
   },
@@ -28,8 +34,7 @@ export default defineConfig({
       output: {
         manualChunks: {
           vue: ['vue', 'vue-router', 'pinia', 'axios'],
-          'element-plus': ['element-plus'],
-          echarts: ['echarts']
+          'element-plus': ['element-plus']
         }
       }
     }
