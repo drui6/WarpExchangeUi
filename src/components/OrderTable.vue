@@ -72,4 +72,5 @@ onUnmounted(() => clearInterval(timer))
 <style scoped>
 .buy { color: #67c23a; }
 .sell { color: #f56c6c; }
+.row, :deep(.el-table .cell) { white-space: nowrap; }
 </style>

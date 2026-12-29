@@ -35,6 +35,7 @@ function depthWidth(order: OrderView, side: OrderView[]) {
 .head, .row {
   display: flex; justify-content: space-between;
   padding: 2px 4px; font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 .head { font-weight: 600; border-bottom: 1px solid var(--el-border-color-light); }
 .row { position: relative; }
