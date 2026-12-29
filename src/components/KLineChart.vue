@@ -17,9 +17,14 @@ function render() {
     xAxis: {
       type: 'category',
       data: klines.map(k => new Date(k.startTime).toLocaleTimeString('zh-CN', { hour12: false })),
-      axisLabel: { hideOverlap: true }
+      axisLabel: { hideOverlap: true, color: '#a3a6ad' },
+      axisLine: { lineStyle: { color: '#4c4d4f' } }
     },
-    yAxis: { type: 'value', scale: true, position: 'right' },
+    yAxis: {
+      type: 'value', scale: true, position: 'right',
+      axisLabel: { color: '#a3a6ad' },
+      splitLine: { lineStyle: { color: '#363637' } }
+    },
     series: [{
       type: 'candlestick',
       // ECharts 蜡烛图数据顺序固定为 [开, 收, 低, 高]
@@ -29,7 +34,12 @@ function render() {
         borderColor: '#67c23a', borderColor0: '#f56c6c'
       }
     }],
-    tooltip: { trigger: 'axis' }
+    tooltip: {
+      trigger: 'axis',
+      backgroundColor: '#1d1e1f',
+      borderColor: '#4c4d4f',
+      textStyle: { color: '#e5eaf3' }
+    }
   })
 }
 onMounted(() => {

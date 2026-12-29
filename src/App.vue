@@ -62,10 +62,11 @@ onMounted(() => market.connect())
   </div>
 </template>
 <style scoped>
-.page { min-height: 100vh; background: #f5f7fa; }
+.page { min-height: 100vh; background: var(--el-bg-color-page); }
 .topbar {
   display: flex; justify-content: space-between; align-items: center;
-  padding: 10px 20px; background: #fff; border-bottom: 1px solid #e4e7ed;
+  padding: 10px 20px; background: var(--el-bg-color);
+  border-bottom: 1px solid var(--el-border-color-light);
 }
 .logo { font-size: 18px; font-weight: 600; color: #409eff; }
 .user { display: flex; gap: 12px; align-items: center; }
