@@ -7,4 +7,5 @@ const router = createRouter({
   routes: []
 })
 
+// 导出路由实例
 export default router

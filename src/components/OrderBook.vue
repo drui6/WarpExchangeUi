@@ -1,15 +1,23 @@
 <!-- 盘口卡片：按价位聚合，卖盘在上红色、买盘在下绿色，中间最新价，深度背景条按数量比例 -->
 <script setup lang="ts">
+// Vue 计算属性
 import { computed } from 'vue'
+// 行情状态 store
 import { useMarketStore } from '@/stores/market'
+// 订单视图类型
 import type { OrderView } from '@/types'
+// 初始化行情状态 store
 const market = useMarketStore()
 /** 按价格聚合订单：同价位数量相加，一行一个价位档。 */
 function aggregate(orders: OrderView[], descending: boolean) {
+  // 价位到累计数量的映射
   const byPrice = new Map<string, number>()
+  // 遍历订单按价位累加未成交数量
   for (const order of orders) {
+    // 同价位数量相加
     byPrice.set(order.price, (byPrice.get(order.price) ?? 0) + Number(order.unfilledQuantity))
   }
+  // 转成数组：排序后只取前 10 档
   return [...byPrice.entries()]
     .map(([price, quantity]) => ({ price, quantity: quantity.toFixed(2) }))
     .sort((a, b) => descending
@@ -23,10 +31,13 @@ const sellOrders = computed(() =>
 /** 买盘降序，最高买价贴近中间最新价。 */
 const buyOrders = computed(() =>
   aggregate(market.snapshot?.buyOrders ?? [], true))
+// 最新价，无快照时显示短横线
 const lastPrice = computed(() => market.snapshot?.lastPrice || '-')
 /** 深度条宽度百分比，按本侧最大未成交量归一化。 */
 function depthWidth(order: { quantity: string }, side: { quantity: string }[]) {
+  // 取本侧最大数量作为深度条基准
   const max = Math.max(...side.map(o => Number(o.quantity)), 0)
+  // 按比例换算宽度百分比
   return max === 0 ? '0%' : `${(Number(order.quantity) / max) * 100}%`
 }
 </script>

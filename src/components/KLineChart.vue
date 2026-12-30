@@ -1,16 +1,26 @@
 <!-- K 线卡片：ECharts 蜡烛图，周期可切换，行情快照变化即重绘 -->
 <script setup lang="ts">
+// Vue 生命周期、响应式引用与侦听
 import { onMounted, onUnmounted, ref, watch } from 'vue'
+// ECharts 图表库
 import * as echarts from 'echarts'
+// 行情状态 store
 import { useMarketStore } from '@/stores/market'
+// 初始化行情状态 store
 const market = useMarketStore()
+// 图表容器 DOM 引用
 const chartEl = ref<HTMLDivElement>()
+// 当前选中的 K 线周期，默认分钟
 const interval = ref('MINUTE')
+// ECharts 实例句柄
 let chart: echarts.ECharts | undefined
 /** 把快照里当前周期的 K 线画成蜡烛图。 */
 function render() {
+  // 图表尚未初始化时直接返回
   if (!chart) return
+  // 取快照中当前周期的 K 线，缺失时为空数组
   const klines = market.snapshot?.klines[interval.value] ?? []
+  // 重绘图表配置
   chart.setOption({
     animation: false,
     grid: { left: 10, right: 70, top: 20, bottom: 30, containLabel: false },
@@ -42,13 +52,20 @@ function render() {
     }
   })
 }
+// 挂载后初始化图表并渲染
 onMounted(() => {
+  // 在容器上创建 ECharts 实例
   chart = echarts.init(chartEl.value!)
+  // 首次渲染 K 线
   render()
+  // 窗口尺寸变化时自适应重绘
   window.addEventListener('resize', () => chart?.resize())
 })
+// 卸载时销毁图表实例
 onUnmounted(() => chart?.dispose())
+// 行情快照变化即重绘
 watch(() => market.snapshot, render)
+// 切换周期时重绘
 watch(interval, render)
 </script>
 <template>
