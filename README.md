@@ -24,7 +24,12 @@ npm run build
 ## 目录结构
 
 - `src/api/http.ts`：Axios 实例，自动带 token，统一错误信息
-- `src/stores/user.ts`：登录态、资产、活动订单
-- `src/stores/market.ts`：WebSocket 行情快照、盘口、K 线周期
-- `src/components/`：LoginForm、AccountPanel、AssetTable、DepositForm、OrderForm、MyOrders、OrderBook、MarketPanel、KLineChart
-- `src/views/`：TradeView（交易页）、LoginView（登录页）
+- `src/stores/auth.ts`：登录态（token/email 持久化、登录注册退出）
+- `src/stores/market.ts`：WebSocket 行情快照、断线 3 秒重连
+- `src/components/`：BalanceCard（资产）、OrderForm（下单）、OrderTable（活动/历史订单与撤单）、KLineChart（K 线）、OrderBook（盘口）、RecentTicks（最近成交）
+- `src/App.vue`：顶栏 + 登录卡 + 三栏布局
+- `src/router/index.ts`：路由实例（hash 模式，当前空路由占位）
+
+## 文档
+
+启动、页面操作、构建部署与故障排查见 [docs/操作文档.md](docs/操作文档.md)。
